@@ -1,0 +1,7 @@
+{
+  "allowlist": ["GAC3EULOIPGSVR7WFIP2YAQVZPQXROW7JZIE56NWNJEKDWFJXGOOXHRG"],
+  "per_tx_cap_xlm": "5",
+  "daily_cap_xlm": "20",
+  "max_tx_per_day": 10,
+  "allowed_assets": ["native"]
+}

@@ -1,0 +1,13 @@
+{
+  "destination": "GAC3EULOIPGSVR7WFIP2YAQVZPQXROW7JZIE56NWNJEKDWFJXGOOXHRG",
+  "amount_xlm": "2.5",
+  "requested_by": "ai-agent",
+  "invoice": {
+    "invoice_id": "INV-EXAMPLE-1",
+    "payee": "GAC3EULOIPGSVR7WFIP2YAQVZPQXROW7JZIE56NWNJEKDWFJXGOOXHRG",
+    "amount_xlm": "2.5",
+    "description": "AI agent API credits - example invoice",
+    "expires_at": "2099-01-01T00:00:00Z",
+    "asset": "native"
+  }
+}

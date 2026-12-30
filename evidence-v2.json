@@ -1,0 +1,79 @@
+{
+  "network": "stellar-testnet",
+  "steps": {
+    "upload_wasm": {
+      "tx": "6ff41ed39462ca7464a951e9e3565e233a173cd0259ef72debe1ddb5eb030a41",
+      "ledger": 6519701
+    },
+    "create_contract": {
+      "tx": "ecc33d54b6836094a062d97f3c03c7ecff7fa51153b598906f2b825251749a88",
+      "ledger": 6519702
+    },
+    "init_cap10_daily3": {
+      "tx": "b0b0d284a6bbfeb15d5d3b0ce94be167e60658018ff6b54b814883e4ad268b61",
+      "ledger": 6519704
+    },
+    "set_allowlist_vendor": {
+      "tx": "30016b883eb0f6a3a40cfacd9b6511e981eca8c276ade58454afae51e3cb5af9",
+      "ledger": 6519705
+    },
+    "register_inv1": {
+      "tx": "dc1791d28b9cc03579ca23fc0f35818c5e966943c1d71136045c0ff447114900",
+      "ledger": 6519706
+    },
+    "register_inv2": {
+      "tx": "bb15b4ebada65dcd1a1499f800ee9453c6535f70200fb864cc8f8327e1515606",
+      "ledger": 6519707
+    },
+    "register_inv3_expired": {
+      "tx": "27367e6b9e010bbe063f05badbf5bec044cddbb111f85983707d428d148ddda4",
+      "ledger": 6519708
+    },
+    "fund_custody_5xlm": {
+      "tx": "0c0dd6754833b4bb2ccf5c687f5ca5e3820a746e6570aba07c46115977c5249f",
+      "ledger": 6519709
+    },
+    "pay_legit_2.5xlm": {
+      "tx": "ee06eef4c89b79c2410db763cbbe032866d78f76881a6aca3e6151bbf472639d",
+      "ledger": 6519710
+    }
+  },
+  "attacks_blocked": {
+    "payee_swap": {
+      "error": "HostError: Error(Contract, #3)",
+      "expected": "3"
+    },
+    "amount_inflation_50xlm": {
+      "error": "HostError: Error(Contract, #4)",
+      "expected": "4"
+    },
+    "expired_invoice": {
+      "error": "HostError: Error(Contract, #10)",
+      "expected": "10"
+    },
+    "replay": {
+      "error": "HostError: Error(Contract, #7)",
+      "expected": "7"
+    },
+    "daily_cap_second_invoice": {
+      "error": "HostError: Error(Contract, #9)",
+      "expected": "9"
+    }
+  },
+  "wasm_sha256": "505bf3695f8b989d9be1c8c676ae9eee9fb6675e53a6ae6642fa5c76fd2bd084",
+  "wasm_bytes": 5991,
+  "contract_id": "CDDXPXU3FITE56PKOBAXOCYE7QMUEJEYA533REG6FLF5B6367IKLK4QQ",
+  "wasm_hash": "505bf3695f8b989d9be1c8c676ae9eee9fb6675e53a6ae6642fa5c76fd2bd084",
+  "invoices": {
+    "inv1_2.5xlm": "ed1543a09bac7c9440504acec16a90d02b5374f317c192b8970ac107e81305a6",
+    "inv2_1xlm": "3d46697d0f6703fd875f3d2eca236f5e3bbdcd3a7e2d5e3194330eb21ff21935",
+    "inv3_expired_0.5xlm": "b78a80d956830be0db12d47233b5d91d67348d2220c8b134807ad618e805af70",
+    "expires_ok": "2026-12-30T15:16:27Z",
+    "expires_past": "2026-12-30T08:16:27Z"
+  },
+  "views": {
+    "utc_day": 20817,
+    "spent_on_stroops": 25000000,
+    "daily_cap_stroops": 30000000
+  }
+}
