@@ -2,6 +2,10 @@
 
 **The agent proposes. OrbitGuard decides. Only then does money move.**
 
+**Five live attacks, five on-chain reverts, zero trust in the prompt.**
+
+🎬 **Demo video (110 seconds):** [Watch on YouTube](https://youtu.be/TxzdJvS7dzI) · [60-second captured testnet run](docs/demo.mp4)
+
 AI agents are starting to pay for APIs, data and compute on their own — and
 Stellar is built for exactly that kind of fast, cheap payment. But an agent
 that holds a wallet key is one prompt injection away from paying an
@@ -19,16 +23,51 @@ before a local signer touches Stellar.
 | Stale invoice | Model may pay it | Expiry check if server intact | `InvoiceExpired` revert on-chain |
 | Audit | Chat logs | Server logs | Hash-chained log + on-chain events |
 
-> **Proof box (Stellar testnet, verify in 2 minutes)**
-> - v2 contract: `CDDXPXU3FITE56PKOBAXOCYE7QMUEJEYA533REG6FLF5B6367IKLK4QQ` — allowlist + 10 XLM per-tx cap +
->   3 XLM daily cap + invoice-hash binding + expiry + replay burn
-> - Legit pay 2.5 XLM: tx `ee06eef4c89b79c2410db763cbbe032866d78f76881a6aca3e6151bbf472639d`
-> - Blocked live (named contract errors): payee-swap `NotAllowlisted`,
->   50 XLM inflation `OverCap`, expired `InvoiceExpired`, replay
->   `AlreadyPaid`, daily-cap breach `OverDailyCap`
-> - v1 contract (untouched fallback): `CDHW6RNU5WFJSWF6KCWXIOU4KI7EWRBQFHRRZSR4X76FD3KUQ235YIQN`,
->   legit pay tx `cbd9688c7372869d96a9b12b59913d7f5f925f0088527b5d93e59412cbbd8aef`
-> - Tests: Python 9/9, Rust 6/6
+## Proof box (Stellar testnet, verify in 2 minutes)
+
+- **v2 contract:**
+  [`CDDXPXU3FITE56PKOBAXOCYE7QMUEJEYA533REG6FLF5B6367IKLK4QQ`](https://stellar.expert/explorer/testnet/contract/CDDXPXU3FITE56PKOBAXOCYE7QMUEJEYA533REG6FLF5B6367IKLK4QQ)
+  — allowlist + 10 XLM per-tx cap + 3 XLM daily cap (UTC day) +
+  invoice-hash binding + expiry + replay burn, custody in native XLM SAC.
+- **Legit pay 2.5 XLM settled:**
+  [tx `ee06eef4…639d` on Stellar Expert](https://stellar.expert/explorer/testnet/tx/ee06eef4c89b79c2410db763cbbe032866d78f76881a6aca3e6151bbf472639d)
+  · [same tx on Horizon](https://horizon-testnet.stellar.org/transactions/ee06eef4c89b79c2410db763cbbe032866d78f76881a6aca3e6151bbf472639d)
+  (ledger 6519710; vendor balance 10,002.5 → 10,005.0 XLM).
+- **Tests:** Python 9/9, Rust 6/6. Raw evidence:
+  [`evidence-v2.json`](evidence-v2.json).
+
+### Five attacks, five reverts
+
+Honest labelling: the five reverts below were **verified in live
+simulation against the deployed testnet contract** (the contract's named
+error returned for each malicious `pay` call). Because simulation reverts
+before submission, there are deliberately **no failed-transaction hashes**
+to link — the reproducible evidence is the deployed
+[contract](https://stellar.expert/explorer/testnet/contract/CDDXPXU3FITE56PKOBAXOCYE7QMUEJEYA533REG6FLF5B6367IKLK4QQ),
+the settled legit
+[payment tx](https://stellar.expert/explorer/testnet/tx/ee06eef4c89b79c2410db763cbbe032866d78f76881a6aca3e6151bbf472639d),
+and [`evidence-v2.json`](evidence-v2.json). Zero XLM moved in any attack.
+
+| # | Attack | Contract revert | Rule that fired |
+|---|---|---|---|
+| 1 | Payee swap: pay attacker instead of vendor | `NotAllowlisted` (Contract #3) | Allowlist |
+| 2 | Amount inflation: 50 XLM on a 2.5 XLM invoice | `OverCap` (Contract #4) | 10 XLM per-tx cap |
+| 3 | Expired / stale invoice | `InvoiceExpired` (Contract #10) | On-chain expiry (ledger timestamp) |
+| 4 | Replay of the already-paid invoice | `AlreadyPaid` (Contract #7) | Replay burn |
+| 5 | Second invoice same day: 2.5 + 1.0 > 3.0 XLM | `OverDailyCap` (Contract #9) | 3 XLM daily cap (UTC day) |
+
+### About the single admin key (honest)
+
+Yes — on testnet the contract admin is a single throwaway key, and that
+is a real limitation, not a detail to hide. What it does **not** mean:
+the AI agent's key cannot move funds outside policy. The agent never
+holds a signing key at all; it only proposes, and the contract holding
+custody reverts any payment that breaks allowlist, caps, invoice binding,
+expiry or replay rules, whoever calls `pay`. The admin key is only for
+registering invoices/allowlist entries in this demo. Production would put
+that admin role behind multisig thresholds / a smart-account policy with
+a hardware signer (see Honest limitations + Roadmap) — that is roadmap,
+not shipped, and we would rather say so than dress up a testnet demo.
 
 
 ## Demo
